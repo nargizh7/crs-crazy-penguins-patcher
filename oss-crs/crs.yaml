@@ -1,0 +1,72 @@
+name: crs-crazy-penguins-patcher
+type:
+  - bug-fixing
+version: 1.0.0
+docker_registry: local
+
+prepare_phase:
+  hcl: oss-crs/docker-bake.hcl
+
+target_build_phase:
+  - name: default-build
+    dockerfile: oss-crs/builder.Dockerfile
+    outputs:
+      - build
+      - src
+
+crs_run_phase:
+  patcher:
+    dockerfile: oss-crs/patcher.Dockerfile
+    additional_env:
+      # Default values. To override, set additional_env in compose yaml.
+      CRS_AGENT: claude_code
+      PATCHER_MODE: gated
+      PATCHER_RUN_BUDGET_SECONDS: "6600"
+      PATCHER_AGENT_ATTEMPT_SECONDS: "600"
+      PATCHER_CHEAP_ATTEMPT_SECONDS: "600"
+      PATCHER_VERIFICATION_RESERVE_SECONDS: "600"
+      PATCHER_VERIFICATION_RESERVE_MULTIPLIER_PERCENT: "125"
+      PATCHER_CONTEXT_SOURCE_TIMEOUT_SECONDS: "120"
+      PATCHER_CONTEXT_LOG_CHARS: "12000"
+      PATCHER_CONTEXT_SOURCE_LINES: "20"
+      PATCHER_CONTEXT_MAX_SOURCE_CHARS: "16000"
+      PATCHER_MAX_ATTEMPTS: "3"
+      PATCHER_BUILD_TIMEOUT_SECONDS: "1800"
+      PATCHER_POV_TIMEOUT_SECONDS: "300"
+      PATCHER_TEST_TIMEOUT_SECONDS: "1800"
+      PATCHER_MAX_PATCH_BYTES: "4194304"
+      PATCHER_MAX_CHANGED_FILES: "128"
+      PATCHER_MAX_CHANGED_LINES: "20000"
+      PATCHER_DENIED_PATHS: ".git/**,.aixcc/**"
+      PATCHER_ALLOW_NO_POV: "false"
+      # CLAUDE_CODE_CLI_VERSION: "2.1.42"  # Optional prepare-phase override for base image build
+      ANTHROPIC_MODEL: deepseek/deepseek-v4.1-flash
+      CLAUDE_CODE_SUBAGENT_MODEL: deepseek/deepseek-v4.1-flash
+      ANTHROPIC_DEFAULT_OPUS_MODEL: deepseek/deepseek-v4.1-flash
+      ANTHROPIC_DEFAULT_SONNET_MODEL: deepseek/deepseek-v4.1-flash
+      ANTHROPIC_DEFAULT_HAIKU_MODEL: deepseek/deepseek-v4.1-flash
+      # Every generation attempt uses the same DeepSeek route. Keep the existing
+      # retry and verification policy; there is no cross-provider escalation.
+      PATCHER_MODELS: "deepseek/deepseek-v4.1-flash"
+      # A single configured model needs no multi-model canary.
+      PATCHER_MODEL_CANARY: "true"
+      PATCHER_PROBE_SECONDS: "60"
+      CLAUDE_CODE_EFFORT_LEVEL: high
+      CLAUDE_CODE_ALWAYS_ENABLE_EFFORT: "1"
+      # AGENT_TIMEOUT: "0"  # seconds, 0 = no limit (default)
+
+supported_target:
+  mode:
+    - full
+    - delta
+  language:  # language-agnostic — agent edits source, builder sidecar handles compilation
+    - c
+    - c++
+    - jvm
+  sanitizer:
+    - address
+  architecture:
+    - x86_64
+
+required_llms:
+  - deepseek/deepseek-v4.1-flash
