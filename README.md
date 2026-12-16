@@ -16,7 +16,7 @@ Every patch attempt uses `deepseek/deepseek-v4.1-flash` through a LiteLLM proxy.
 
 | Where | What it is |
 | --- | --- |
-| [crazy_penguins `main`](https://github.com/nargizh7/crazy_penguins/tree/main) | Full CRS, default branch. |
+| [crazy_penguins `main`](https://github.com/nargizh7/crazy_penguins/tree/main) | Full CRS, default branch; same code as `final`. |
 | [crazy_penguins `final`](https://github.com/nargizh7/crazy_penguins/tree/final) | Final-round submission (source of this repo). |
 | [crazy_penguins `qualification`](https://github.com/nargizh7/crazy_penguins/tree/qualification) | Qualification-round submission. |
 | [crs-crazy-penguins-finder](https://github.com/nargizh7/crs-crazy-penguins-finder) | Standalone Finder. |
