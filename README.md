@@ -1,12 +1,27 @@
-# Crazy Penguins Patcher CRS
+# <img src="https://raw.githubusercontent.com/nargizh7/crazy_penguins/main/crazy-penguin.png" alt="Crazy Penguin" height="48"> Crazy Penguins Patcher CRS  <img src="https://raw.githubusercontent.com/nargizh7/crazy_penguins/main/crazy-penguin.png" alt="Crazy Penguin" height="48">
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nargizh7/crazy_penguins/main/crazy-penguin-dance.gif" alt="Crazy Penguin dancing" width="180">
+</p>
 
 Bug-fixing CRS from the Crazy Penguins team (CRC@CSAW 2026 Finals). It
-generates source patches that fix memory bugs in C/C++ targets, using validated
-PoVs from a Finder as input.
+generates source patches that fix memory bugs in **C/C++** and **JVM** targets,
+using validated PoVs from a Finder as input. It is the standalone copy of
+the Patcher from the `final` branch of
+[crazy_penguins](https://github.com/nargizh7/crazy_penguins/tree/final).
 
-Built on the **Claude Code CLI** as the agent runtime (it plans, reads source,
-edits files, and runs tools). The `final` configuration routes the agent to
-**DeepSeek V4.1 Flash** through a LiteLLM proxy.
+Every patch attempt uses `deepseek/deepseek-v4.1-flash` through a LiteLLM proxy.
+
+## Branches and repositories
+
+| Where | What it is |
+| --- | --- |
+| [crazy_penguins `main`](https://github.com/nargizh7/crazy_penguins/tree/main) | Full CRS, default branch. |
+| [crazy_penguins `final`](https://github.com/nargizh7/crazy_penguins/tree/final) | Final-round submission (source of this repo). |
+| [crazy_penguins `qualification`](https://github.com/nargizh7/crazy_penguins/tree/qualification) | Qualification-round submission. |
+| [crs-crazy-penguins-finder](https://github.com/nargizh7/crs-crazy-penguins-finder) | Standalone Finder. |
+| [crs-crazy-penguins-patcher](https://github.com/nargizh7/crs-crazy-penguins-patcher) | Standalone Patcher. |
+| [ossf/oss-crs#549](https://github.com/ossf/oss-crs/pull/549) | Pull request adding both to the OSS-CRS registry. |
 
 ## Repository layout
 
@@ -22,8 +37,8 @@ edits files, and runs tools). The `final` configuration routes the agent to
 
 ## Usage with OSS-CRS
 
-This CRS is registered in the
-[OSS-CRS registry](https://github.com/ossf/oss-crs). To use it, reference
+This CRS is submitted to the OSS-CRS registry in
+[ossf/oss-crs#549](https://github.com/ossf/oss-crs/pull/549) (open, not yet merged). To use it, reference
 `crs-crazy-penguins-patcher` in your compose file:
 
 ```yaml
